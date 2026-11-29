@@ -10,7 +10,7 @@ export interface ProbeFacts {
   tlsVersion: string;
   cipher: string;
   keyExchange: KeyExchange | null;
-  cert: { key: CertKey; issuer: string; validTo: string; daysLeft: number; subjectAltNames: number };
+  cert: { key: CertKey; issuer: string; validTo: string; daysLeft: number; subjectAltNames: number; trusted?: boolean; trustError?: string };
   /** Did our probe itself offer post-quantum groups? If not, "classical" is unknown, not a fail. */
   probeOfferedPq: boolean;
   server?: string | null;
@@ -125,9 +125,11 @@ export function grade(f: ProbeFacts): Grade {
   else if (f.cert.daysLeft < 14) findings.push({ id: 'expiry', level: 'warn', title: `Certificate expires in ${f.cert.daysLeft} days`, detail: 'Renew it soon (automate with ACME / Let\'s Encrypt).' });
   else findings.push({ id: 'expiry', level: 'ok', title: `Certificate valid for ${f.cert.daysLeft} more days`, detail: `Issued by ${f.cert.issuer || 'unknown'}.` });
 
+  if (f.cert.trusted === false) findings.push({ id: 'trust', level: 'bad', title: 'Certificate not trusted', detail: `Browsers will warn visitors (${f.cert.trustError ?? 'not trusted'}).` });
+
   // Grade
   let g: Grade['grade'], headline: string;
-  if (v < 3 || f.cert.daysLeft < 0) { g = 'F'; headline = 'Unsafe today, before quantum computers even arrive.'; }
+  if (v < 3 || f.cert.daysLeft < 0 || f.cert.trusted === false) { g = 'F'; headline = 'Unsafe today, before quantum computers even arrive.'; }
   else if (v === 3) { g = 'D'; headline = 'Stuck on TLS 1.2, so post-quantum protection is impossible until TLS 1.3 is turned on.'; }
   else if (pqKex && pqCert) { g = 'A+'; headline = 'Post-quantum key exchange and a post-quantum certificate. Ahead of almost everyone.'; }
   else if (pqKex) { g = 'A'; headline = 'Quantum-safe against "harvest now, decrypt later". Traffic recorded today stays private.'; }

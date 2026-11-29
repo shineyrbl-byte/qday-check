@@ -30,6 +30,10 @@ test('TLS 1.2 only gets a D; expired certificate gets an F', () => {
   assert.equal(grade(base({ cert: { ...base().cert, daysLeft: -3 } })).grade, 'F');
 });
 
+test('untrusted certificate gets an F', () => {
+  assert.equal(grade(base({ cert: { ...base().cert, trusted: false, trustError: 'SELF_SIGNED_CERT_IN_CHAIN' } })).grade, 'F');
+});
+
 test('post-quantum certificate plus ML-KEM gets A+', () => {
   assert.equal(grade(base({ cert: { ...base().cert, key: { type: 'ml-dsa-65' } } })).grade, 'A+');
 });
