@@ -54,3 +54,10 @@ test('parseHost normalises URLs and refuses IPs, localhost and junk', () => {
   assert.deepEqual(parseHost('school.k12.ca.us.'), { host: 'school.k12.ca.us' });
   for (const bad of ['', '127.0.0.1', 'localhost', 'printer.local', 'not a site', '[::1]', 'a..b']) assert.ok('error' in parseHost(bad), bad);
 });
+
+import { moscaVerdict } from '../src/ui/timeline.ts';
+test("Mosca's inequality: x + y > z means at risk, with the exposed window", () => {
+  const v = moscaVerdict({ x: 10, y: 3, z: 12 }, 2026);
+  assert.equal(v.atRisk, true); assert.equal(v.exposedFrom, 2028); assert.equal(v.exposedTo, 2029);
+  assert.equal(moscaVerdict({ x: 1, y: 1, z: 10 }, 2026).atRisk, false);
+});

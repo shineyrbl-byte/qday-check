@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q-Day Check · is your website ready for quantum computers?</title>
+  <meta name="description" content="Check whether a website uses post-quantum encryption, and watch Shor's algorithm factor a number on a quantum simulator in your browser." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#">🔐 Q-Day Check</a>
+    <nav><a href="#check">Check</a><a href="#why">Why it breaks</a><a href="#when">When it matters</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" id="check">
+      <h1>Is your website ready for quantum computers?</h1>
+      <p class="lead">A large quantum computer will break the encryption behind almost every website. Traffic recorded <em>today</em> can be decrypted then. The fix already exists. Check whether a site uses it.</p>
+      <form id="check-form" class="check-form" autocomplete="off">
+        <label for="host" class="sr">Website address</label>
+        <input id="host" name="host" placeholder="yourschool.org" inputmode="url" spellcheck="false" required />
+        <button type="submit">Check</button>
+      </form>
+      <p class="try">Try: <button class="link" data-host="cloudflare.com">cloudflare.com</button> · <button class="link" data-host="github.com">github.com</button> · <button class="link" data-host="wikipedia.org">wikipedia.org</button></p>
+      <div id="result" aria-live="polite"></div>
+    </section>
+
+    <section id="why">
+      <h2>Why it breaks: Shor's algorithm, running here</h2>
+      <p>Website encryption today relies on maths problems such as factoring a huge number into two primes, which ordinary computers can't solve in any useful time. Peter Shor showed in 1994 that a quantum computer can. Below, a quantum <strong>simulator in your browser</strong> runs his algorithm gate by gate on a small number.</p>
+      <div class="shor-controls">
+        <label>Number to factor <select id="shor-n"></select></label>
+        <label>Base a <select id="shor-a"></select></label>
+        <button id="shor-run" type="button">Run Shor's algorithm</button>
+      </div>
+      <div id="shor"></div>
+    </section>
+
+    <section id="when">
+      <h2>When it matters to you</h2>
+      <p>Michele Mosca's rule: if <strong>how long your data must stay secret</strong> plus <strong>how long you need to switch</strong> is longer than <strong>the time until a quantum computer can break it</strong>, data you send today is already at risk.</p>
+      <div id="timeline"></div>
+    </section>
+
+    <section class="about">
+      <h2>How this works</h2>
+      <ul>
+        <li><strong>The check</strong> opens one encrypted connection to the site, offering the post-quantum key exchange <code>X25519MLKEM768</code> (ML-KEM, NIST FIPS 203, combined with classical X25519) first, and records what the site picks. Nothing is stored.</li>
+        <li><strong>Key exchange</strong> decides whether recorded traffic can be decrypted later. <strong>Certificates</strong> matter only from Q-Day on (impersonation), and browsers don't accept post-quantum certificates yet.</li>
+        <li><strong>The simulator</strong> keeps all 2<sup>n</sup> amplitudes and applies each gate. It's real quantum mechanics, just on a laptop, so it stops at 18 qubits. Factoring a real 2048-bit key needs a fault-tolerant machine estimated at under a million noisy qubits (<a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener">Gidney, 2025</a>).</li>
+      </ul>
+      <p class="small">Open source on <a href="https://github.com/shineyrbl-byte/qday-check" target="_blank" rel="noopener">GitHub</a>. Not a full security audit.</p>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
