@@ -1,15 +1,92 @@
 # 🔐 Q-Day Check
 
-**Is your website ready for quantum computers? Check it in five seconds, and see *why* it matters with Shor's algorithm running on a quantum simulator in your browser.**
+**Is your website ready for quantum computers? Check it in seconds, and see *why* it matters with Shor's algorithm running gate by gate on a quantum simulator in your browser.**
 
-A large enough quantum computer running Shor's algorithm breaks RSA and elliptic-curve cryptography, which protect almost
-every HTTPS connection today. Attackers don't have to wait: traffic recorded now can be decrypted later
-(**"harvest now, decrypt later"**). The fix for that, post-quantum key exchange (**ML-KEM**, NIST FIPS 203), already ships in
-browsers and big CDNs. But a school, clinic or small charity has no idea whether its own site uses it.
+**▶ Live:** _deploying_
 
-Q-Day Check:
-1. **Checks any website's encryption:** TLS version, key exchange (is it post-quantum `X25519MLKEM768`?), certificate key, expiry. It gives a grade and the one fix that matters most.
-2. **Shows why RSA breaks:** a gate-level quantum simulator in the browser runs Shor's algorithm and factors 15, 21 or 35, with the circuit, amplitudes, measurements and the classical maths after.
-3. **Asks how long your data must stay secret** (Mosca's inequality), so the risk is concrete.
+![Check result](docs/screenshots/check.png)
 
-_Work in progress._
+## The problem
+
+A large enough quantum computer running **Shor's algorithm** breaks RSA and elliptic-curve cryptography, which protect almost every HTTPS connection. Attackers don't need to wait for it: encrypted traffic **recorded today can be decrypted later** ("harvest now, decrypt later"). For data that must stay secret for years, like student records, medical records and finances, the clock is already running.
+
+The fix for recorded traffic exists and ships in browsers today: **hybrid post-quantum key exchange**, `X25519MLKEM768` (ML-KEM-768, NIST FIPS 203, combined with classical X25519). Turning it on is often a configuration change. But schools, clinics and small organisations have no simple way to know whether their site uses it.
+
+**In a scan of 40 well-known sites, only 20 of the 38 that answered negotiated post-quantum key exchange.** mit.edu, stanford.edu, nhs.uk, irs.gov and canada.ca were still on TLS 1.2, which cannot support it. → [docs/SCAN.md](docs/SCAN.md)
+
+## What it does
+
+| | |
+|---|---|
+| **1 · Check a site** | Type a domain. The server opens **one TLS connection** offering `X25519MLKEM768` first, and records the TLS version, the key exchange the site chose, the certificate key, trust and expiry, and the `Server` header. The browser grades it and gives the **one fix that matters most**, tailored to nginx, Apache, Caddy, Cloudflare or AWS. |
+| **2 · Why it breaks** | A **gate-level state-vector simulator** (written from scratch, in TypeScript) runs Shor's algorithm on 15, 21, 33 or 35, up to 18 qubits and 262,144 complex amplitudes. You see the repeating powers, the circuit (H gates, controlled modular multiplications, inverse QFT), the interference peaks, and each measurement turned into a period with continued fractions, then into factors. |
+| **3 · When it matters** | **Mosca's inequality**: if *how long data must stay secret* plus *how long switching takes* exceeds *years until a quantum computer*, data sent today is already exposed. Sliders, presets and a timeline show exactly which years are at risk. |
+
+| | |
+|---|---|
+| ![Shor circuit](docs/screenshots/shor-circuit.png) | ![Measurements](docs/screenshots/shor-measure.png) |
+
+### Grades
+
+| Grade | Meaning |
+|---|---|
+| **A+** | Post-quantum key exchange **and** a post-quantum certificate (rare) |
+| **A** | TLS 1.3 + hybrid ML-KEM: traffic recorded today stays private |
+| **B** | TLS 1.3, classical key exchange: safe today, recorded traffic exposed on Q-Day. Usually a one-line fix |
+| **D** | TLS 1.2 only: post-quantum key exchange is impossible until TLS 1.3 is on |
+| **F** | Expired or untrusted certificate, or TLS below 1.2 |
+| **?** | The checker's own runtime couldn't offer ML-KEM, so it can't tell (never shown as a fail) |
+
+Certificates are reported but don't lower the grade. A classical certificate can be forged *after* Q-Day, but it can't unlock past traffic, and browsers don't accept post-quantum certificates yet.
+
+## How the simulator works
+
+`src/quantum/statevector.ts` keeps all 2ⁿ amplitudes as two `Float64Array`s and applies each gate exactly:
+- **H, X, controlled phase, swap**
+- **Controlled permutation:** multiplication by *a^(2^j)* mod *N* is a permutation of the work register, so it's unitary, and the simulator checks the permutation is a bijection.
+- **QFT / inverse QFT** built from H and controlled-phase gates. A test checks the QFT against a direct discrete Fourier transform.
+
+`src/quantum/shor.ts` uses *t = 2n* counting qubits and *n* work qubits, applies the controlled multiplications and the inverse QFT, takes the counting register's distribution, samples measurements, and runs the classical post-processing. Bad readings are explained, not hidden: y = 0, an odd period, or *a^(r/2) ≡ −1*.
+
+For scale: factoring RSA-2048 is estimated to need a fault-tolerant machine with under a million noisy qubits running for under a week ([Gidney 2025](https://arxiv.org/abs/2505.15917)). Today's largest machines have around a thousand physical qubits.
+
+## Safety of the checker
+
+- Domain names only. IPs, `localhost`, `.local` and similar names are refused.
+- DNS is resolved once; any private, loopback, link-local or carrier-NAT address is refused. The connection goes to the vetted address (with SNI), so there's no second lookup to rebind.
+- Port 443 only, an 8-second timeout, one HEAD request (to read `Server`), and a rate limit. Nothing is stored or logged.
+
+## Tests
+
+`npm test` runs **24 tests**:
+- simulator gates; QFT vs DFT; iQFT ∘ QFT = identity
+- Shor: exact peaks for 15, every demo number factors correctly, failure explanations
+- grading rules on recorded probe results
+- URL parsing and the Mosca maths
+
+The probe has also been checked against real sites, including self-signed and expired-certificate test hosts (badssl.com), which both grade F.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # http://localhost:5173 (the dev server also serves /api/check)
+npm test
+node --experimental-strip-types scripts/scan.ts   # re-run the 40-site scan
+```
+
+Deploy: Vercel (static site + one Node function, `api/check.ts`, Node 24 for ML-KEM support in OpenSSL).
+
+## Limits (honest)
+
+- **One vantage point.** Sites can serve different TLS settings by region or client, and the grade reflects what our probe got.
+- **Key exchange, not everything.** It doesn't check email, VPNs, stored data or software signing, which also need post-quantum plans.
+- **The simulator is small on purpose.** 18 perfect qubits on a laptop; real attacks need error-corrected hardware that doesn't exist yet.
+- **Fix steps are guidance.** Server builds differ; always re-run the check after changing settings.
+
+## Built with
+
+TypeScript · Vite · Node `tls` (OpenSSL 3.5+ hybrid ML-KEM groups) · Vercel · no runtime dependencies.
+Built with Claude Code (Anthropic) as a coding assistant.
+
+MIT licence.
