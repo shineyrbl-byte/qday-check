@@ -1,0 +1,320 @@
+{
+  "date": "2026-11-29",
+  "rows": [
+    {
+      "group": "Big tech & CDNs",
+      "host": "google.com",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "ec prime256v1"
+    },
+    {
+      "group": "Big tech & CDNs",
+      "host": "cloudflare.com",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "ec prime256v1"
+    },
+    {
+      "group": "Big tech & CDNs",
+      "host": "microsoft.com",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Big tech & CDNs",
+      "host": "apple.com",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "ec prime256v1"
+    },
+    {
+      "group": "Big tech & CDNs",
+      "host": "amazon.com",
+      "grade": "B",
+      "tls": "TLSv1.3",
+      "kex": "X25519",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Big tech & CDNs",
+      "host": "github.com",
+      "grade": "B",
+      "tls": "TLSv1.3",
+      "kex": "X25519",
+      "cert": "ec prime256v1"
+    },
+    {
+      "group": "Big tech & CDNs",
+      "host": "wikipedia.org",
+      "grade": "B",
+      "tls": "TLSv1.3",
+      "kex": "X25519",
+      "cert": "ec prime256v1"
+    },
+    {
+      "group": "Big tech & CDNs",
+      "host": "mozilla.org",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Universities",
+      "host": "mit.edu",
+      "grade": "D",
+      "tls": "TLSv1.2",
+      "kex": "X25519",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Universities",
+      "host": "stanford.edu",
+      "grade": "D",
+      "tls": "TLSv1.2",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Universities",
+      "host": "ox.ac.uk",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "ec prime256v1"
+    },
+    {
+      "group": "Universities",
+      "host": "cam.ac.uk",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Universities",
+      "host": "iitb.ac.in",
+      "grade": "–",
+      "error": "Couldn't open a secure connection to iitb.ac.in."
+    },
+    {
+      "group": "Universities",
+      "host": "bits-pilani.ac.in",
+      "grade": "B",
+      "tls": "TLSv1.3",
+      "kex": "X25519",
+      "cert": "ec prime256v1"
+    },
+    {
+      "group": "Universities",
+      "host": "nus.edu.sg",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Universities",
+      "host": "utoronto.ca",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Health",
+      "host": "who.int",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "ec prime256v1"
+    },
+    {
+      "group": "Health",
+      "host": "nhs.uk",
+      "grade": "D",
+      "tls": "TLSv1.2",
+      "kex": "prime256v1",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Health",
+      "host": "mayoclinic.org",
+      "grade": "D",
+      "tls": "TLSv1.2",
+      "kex": "prime256v1",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Health",
+      "host": "cdc.gov",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "ec prime256v1"
+    },
+    {
+      "group": "Health",
+      "host": "clevelandclinic.org",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "ec prime256v1"
+    },
+    {
+      "group": "Health",
+      "host": "aiims.edu",
+      "grade": "D",
+      "tls": "TLSv1.2",
+      "kex": "prime256v1",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Health",
+      "host": "webmd.com",
+      "grade": "D",
+      "tls": "TLSv1.2",
+      "kex": "prime256v1",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Health",
+      "host": "medlineplus.gov",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Government",
+      "host": "gov.uk",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Government",
+      "host": "usa.gov",
+      "grade": "B",
+      "tls": "TLSv1.3",
+      "kex": "X25519",
+      "cert": "rsa-4096"
+    },
+    {
+      "group": "Government",
+      "host": "india.gov.in",
+      "grade": "B",
+      "tls": "TLSv1.3",
+      "kex": "prime256v1",
+      "cert": "ec prime256v1"
+    },
+    {
+      "group": "Government",
+      "host": "canada.ca",
+      "grade": "D",
+      "tls": "TLSv1.2",
+      "kex": "prime256v1",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Government",
+      "host": "europa.eu",
+      "grade": "B",
+      "tls": "TLSv1.3",
+      "kex": "prime256v1",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Government",
+      "host": "australia.gov.au",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Government",
+      "host": "nist.gov",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "ec prime256v1"
+    },
+    {
+      "group": "Government",
+      "host": "irs.gov",
+      "grade": "D",
+      "tls": "TLSv1.2",
+      "kex": "secp384r1",
+      "cert": "rsa-4096"
+    },
+    {
+      "group": "Banks & payments",
+      "host": "chase.com",
+      "grade": "B",
+      "tls": "TLSv1.3",
+      "kex": "prime256v1",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Banks & payments",
+      "host": "hsbc.com",
+      "grade": "–",
+      "error": "hsbc.com didn't answer on port 443 in time."
+    },
+    {
+      "group": "Banks & payments",
+      "host": "barclays.co.uk",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Banks & payments",
+      "host": "sbi.co.in",
+      "grade": "B",
+      "tls": "TLSv1.3",
+      "kex": "X25519",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Banks & payments",
+      "host": "hdfcbank.com",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Banks & payments",
+      "host": "paypal.com",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "rsa-2048"
+    },
+    {
+      "group": "Banks & payments",
+      "host": "stripe.com",
+      "grade": "B",
+      "tls": "TLSv1.3",
+      "kex": "X25519",
+      "cert": "ec prime256v1"
+    },
+    {
+      "group": "Banks & payments",
+      "host": "visa.com",
+      "grade": "A",
+      "tls": "TLSv1.3",
+      "kex": "X25519MLKEM768",
+      "cert": "ec prime256v1"
+    }
+  ]
+}
