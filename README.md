@@ -2,7 +2,7 @@
 
 **Is your website ready for quantum computers? Check it in seconds, and see *why* it matters with Shor's algorithm running gate by gate on a quantum simulator in your browser.**
 
-**▶ Live:** _deploying_
+**▶ Live:** https://qday-check.vercel.app
 
 ![Check result](docs/screenshots/check.png)
 
