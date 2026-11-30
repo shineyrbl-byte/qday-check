@@ -2,7 +2,7 @@
 
 **Is your website ready for quantum computers? Check it in seconds, and see *why* it matters with Shor's algorithm running gate by gate on a quantum simulator in your browser.**
 
-**▶ Live:** https://qday-check.vercel.app
+**▶ Live:** https://qday-check.vercel.app · **🎬 Demo (1:55):** https://youtu.be/kIyM-TaaMpU
 
 ![Check result](docs/screenshots/check.png)
 
@@ -18,13 +18,14 @@ The fix for recorded traffic exists and ships in browsers today: **hybrid post-q
 
 | | |
 |---|---|
-| **1 · Check a site** | Type a domain. The server opens **one TLS connection** offering `X25519MLKEM768` first, and records the TLS version, the key exchange the site chose, the certificate key, trust and expiry, and the `Server` header. The browser grades it and gives the **one fix that matters most**, tailored to nginx, Apache, Caddy, Cloudflare or AWS. |
+| **1 · Check a site** | Type a domain. The server opens **one TLS connection** offering `X25519MLKEM768` first, and records the TLS version, the key exchange the site chose, the certificate key, trust and expiry, and the `Server` header. The browser grades it and gives the **one fix that matters most**, tailored to nginx, Apache, Caddy, Cloudflare or AWS. Check **a list of up to 15 sites** (every school in a district) with CSV export, print a **one-page report**, or share a link to the result. |
 | **2 · Why it breaks** | A **gate-level state-vector simulator** (written from scratch, in TypeScript) runs Shor's algorithm on 15, 21, 33 or 35, up to 18 qubits and 262,144 complex amplitudes. You see the repeating powers, the circuit (H gates, controlled modular multiplications, inverse QFT), the interference peaks, and each measurement turned into a period with continued fractions, then into factors. |
 | **3 · When it matters** | **Mosca's inequality**: if *how long data must stay secret* plus *how long switching takes* exceeds *years until a quantum computer*, data sent today is already exposed. Sliders, presets and a timeline show exactly which years are at risk. |
 
 | | |
 |---|---|
 | ![Shor circuit](docs/screenshots/shor-circuit.png) | ![Measurements](docs/screenshots/shor-measure.png) |
+| ![Check a list](docs/screenshots/bulk.png) | ![Timeline](docs/screenshots/timeline.png) |
 
 ### Grades
 
@@ -58,9 +59,11 @@ For scale: factoring RSA-2048 is estimated to need a fault-tolerant machine with
 
 ## Tests
 
-`npm test` runs **24 tests**:
+`npm test` runs **27 tests**:
 - simulator gates; QFT vs DFT; iQFT ∘ QFT = identity
 - Shor: exact peaks for 15, every demo number factors correctly, failure explanations
+- **cross-check:** the gate-by-gate simulation matches the closed-form Shor distribution to 10⁻⁹ (N = 21, 33, 35)
+- list parsing and CSV export
 - grading rules on recorded probe results
 - URL parsing and the Mosca maths
 
