@@ -50,3 +50,30 @@ test('lucky base: gcd(a, N) > 1 needs no quantum step', () => {
   const run = runShor(21, 6);
   assert.deepEqual(run.lucky, [3, 7]);
 });
+
+// Independent cross-check: the closed-form distribution of Shor's counting register,
+// P(y) = (1/Q^2) * sum_{k<r} | sum_{x<Q, x≡k (mod r)} e^{2πi x y / Q} |^2,
+// must match what the gate-by-gate simulation produced.
+function analytic(Q: number, r: number): Float64Array {
+  const P = new Float64Array(Q);
+  for (let y = 0; y < Q; y++) {
+    let tot = 0;
+    for (let k = 0; k < r; k++) {
+      let re = 0, im = 0;
+      for (let x = k; x < Q; x += r) { const a = (2 * Math.PI * x * y) / Q; re += Math.cos(a); im += Math.sin(a); }
+      tot += re * re + im * im;
+    }
+    P[y] = tot / (Q * Q);
+  }
+  return P;
+}
+
+test('gate-level simulation matches the closed-form Shor distribution (N = 21, 33, 35)', () => {
+  for (const [N, a] of [[21, 2], [33, 5], [35, 2]] as const) {
+    const run = runShor(N, a, { shots: 1 });
+    const P = analytic(run.Q, run.trueOrder);
+    let maxErr = 0;
+    for (let y = 0; y < run.Q; y++) maxErr = Math.max(maxErr, Math.abs(P[y] - run.distribution[y]));
+    assert.ok(maxErr < 1e-9, `N=${N} a=${a} max error ${maxErr}`);
+  }
+});
