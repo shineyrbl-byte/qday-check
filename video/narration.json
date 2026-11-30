@@ -1,0 +1,10 @@
+[
+  ["s1", "A large quantum computer will break the encryption behind almost every website. And traffic recorded today can be decrypted then. Q-Day Check shows whether a site is already protected."],
+  ["s2", "Type a domain. The server opens one secure connection, offering post-quantum key exchange first. GitHub picks a classical one, so it gets a B: safe today, but recorded traffic is exposed on Q-Day."],
+  ["s3", "Cloudflare negotiates hybrid ML-KEM, the new NIST standard, so it gets an A. For sites that don't, like this university, you get the one fix that matters, written for their server."],
+  ["s4", "Check a whole list at once, and export it as a spreadsheet. In a scan of forty well-known sites, only about half were protected."],
+  ["s5", "Why does this matter? A quantum simulator, built from scratch, runs Shor's algorithm gate by gate in the browser. Fifteen qubits, over thirty-two thousand amplitudes."],
+  ["s6", "Interference piles the probability into peaks. Each measurement gives the period through continued fractions, and the period gives the factors. Twenty-one is three times seven."],
+  ["s7", "And when does it matter? If your data must stay secret for longer than the years left before Q-Day, minus the time you need to switch, it is already at risk."],
+  ["s8", "Q-Day Check. Open source, and live now."]
+]
