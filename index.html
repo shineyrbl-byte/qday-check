@@ -25,6 +25,13 @@
       </form>
       <p class="try">Try: <button class="link" data-host="cloudflare.com">cloudflare.com</button> · <button class="link" data-host="github.com">github.com</button> · <button class="link" data-host="wikipedia.org">wikipedia.org</button></p>
       <div id="result" aria-live="polite"></div>
+      <details id="bulk" class="card bulk">
+        <summary><strong>Check a list of sites</strong>: every school in a district, every clinic in a network (up to 15)</summary>
+        <label for="bulk-hosts" class="sr">Domains, one per line</label>
+        <textarea id="bulk-hosts" rows="6" spellcheck="false" placeholder="school-one.org&#10;school-two.org&#10;clinic.example"></textarea>
+        <p><button id="bulk-run" type="button" class="btn">Check all</button> <button id="bulk-csv" type="button" class="link" hidden>Download CSV</button></p>
+        <div id="bulk-out" aria-live="polite"></div>
+      </details>
     </section>
 
     <section id="why">

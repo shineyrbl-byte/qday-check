@@ -36,8 +36,15 @@ export function mountCheck(): void {
         <ul class="findings">${g.findings.map((x) => `<li class="${x.level}"><strong>${esc(x.title)}</strong><span>${esc(x.detail)}</span></li>`).join('')}</ul>
       </div>
       ${g.topFix ? `<div class="card fix"><h3>🛠 Top fix: ${esc(g.topFix.title)}</h3><ol>${g.topFix.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>${g.topFix.snippet ? `<pre>${esc(g.topFix.snippet)}</pre>` : ''}</div>` : ''}
+      <p class="actions-row"><button type="button" class="link" id="print-report">🖨 Print a one-page report</button> · <button type="button" class="link" id="copy-link">Copy link to this result</button></p>
       <p class="meta">${esc(f.tlsVersion)} · ${esc(f.cipher)} · key exchange ${esc(describeKex(f.keyExchange))} · certificate ${esc(describeCert(f.cert.key))} · server ${esc(f.server ?? 'unknown')} · checked ${esc(new Date(f.checkedAt).toLocaleString())}</p>`;
   }
+
+  out.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.id === 'print-report') { document.body.classList.add('printing'); window.print(); document.body.classList.remove('printing'); }
+    if (t.id === 'copy-link') navigator.clipboard?.writeText(location.href).then(() => { t.textContent = 'Link copied'; });
+  });
 
   form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); });
   document.querySelectorAll<HTMLButtonElement>('[data-host]').forEach((b) => b.addEventListener('click', () => { input.value = b.dataset.host!; run(b.dataset.host!); }));

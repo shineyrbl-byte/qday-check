@@ -91,3 +91,15 @@ select { font: inherit; padding: 9px 12px; border-radius: 10px; border: 1px soli
 .about ul { padding-left: 20px; }
 @media (max-width: 560px) { .check-form { flex-direction: column; } .result-head { align-items: flex-start; } .grade { width: 64px; height: 64px; font-size: 30px; } .top nav { display: none; } }
 .tl-controls label .small { font-weight: 400; }
+
+textarea { width: 100%; font: 14px/1.5 var(--mono); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); margin-top: 10px; }
+.bulk summary { cursor: pointer; }
+.btn { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 9px 18px; font-weight: 700; }
+.actions-row { font-size: 14px; }
+@media print {
+  .top, .check-form, .try, #bulk, #why, #when, .about, .actions-row { display: none !important; }
+  body { background: #fff; color: #000; }
+  .hero h1 { font-size: 22px; } .lead { display: none; }
+  .card { border: 1px solid #999; break-inside: avoid; }
+  #result::before { content: "Q-Day Check · quantum-readiness report · qday-check.vercel.app"; display: block; font-weight: 700; margin-bottom: 8px; }
+}
